@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "export:pages": "node scripts/export-pages.mjs",
     "lint": "eslint",
     "screenshot": "node scripts/screenshot.mjs",
     "db:up": "bash scripts/dev-up.sh",
