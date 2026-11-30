@@ -1,0 +1,23 @@
+@import "../styles/preview.css";
+@import "../styles/pages.css";
+
+html {
+  color-scheme: light;
+  --font-sans: var(--font-noto), "Noto Sans CJK HK", "Noto Sans CJK TC", "Noto Sans", sans-serif;
+}
+
+html[lang="zh-CN"] {
+  --font-sans: var(--font-noto), "Noto Sans CJK SC", "Noto Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

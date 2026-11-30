@@ -1,13 +1,12 @@
 # KanScope 看視界 官网
 
-香港公司服务与办公空间网站的 Next.js App Router 实现，含第一期管理后台。默认繁体中文，另有简体与英文。本仓库可本地运行与预览，**尚未验收、尚未上线**，也没有配置远程仓库或部署。
+香港公司服务与办公空间网站的 Next.js App Router 实现，含第一期管理后台。默认繁体中文，另有简体与英文。本仓库可本地运行。公众页面另有一份静态导出，发布在 GitHub Pages：<https://kevin7vichy-source.github.io/kanscope/>。管理后台、PostgreSQL 与表单提交只在本机服务器上运行，不会出现在该静态站点。
 
 ## 本地启动
 
-需要 Node.js 20 或以上、pnpm，以及 PostgreSQL 17 服务器（Debian/Ubuntu：`sudo apt-get install -y postgresql-17`）。
+需要 Node.js 20 或以上、pnpm，以及 PostgreSQL 17 服务器（Debian/Ubuntu：`sudo apt-get install -y postgresql-17`）。在本仓库根目录执行：
 
 ```bash
-cd kanscope-web
 pnpm install
 pnpm db:up
 pnpm dev
@@ -22,7 +21,17 @@ pnpm build
 pnpm start
 ```
 
-用于本地生产构建预览（同样不上线）。停止数据库：`pnpm db:down`。
+用于本地生产构建预览。停止数据库：`pnpm db:down`。
+
+## GitHub Pages
+
+推送到 `main` 后，GitHub Actions（`.github/workflows/pages.yml`）执行 `pnpm build:pages`，把公众站静态导出部署到 GitHub Pages。站点根路径是 `/kanscope/`，没有自定义域名。
+
+- 繁体：`/kanscope/`
+- 简体：`/kanscope/sc/`
+- 英文：`/kanscope/en/`
+
+`/admin`、数据库和 server actions 不在这次导出里。公开预览上的表单会明确说明没有送出、没有记录，也不会发信。本地带数据库的站点仍用 `pnpm dev` 或 `pnpm build && pnpm start`。
 
 ## 语系路径
 
@@ -101,4 +110,4 @@ pnpm admin:hash
 
 - Next.js 15 App Router、React 19、TypeScript
 - 设计 token 见 `src/styles/preview.css`（沿用已批主页预览）
-- 可本地 `git init`，请不要添加 remote，也不要推送或部署
+- 公众站静态导出由 GitHub Actions 部署到 `https://kevin7vichy-source.github.io/kanscope/`，不配置自定义域名
