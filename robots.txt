@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /kanscope/
+Disallow: /kanscope/admin
+Disallow: /kanscope/admin/
+
+Sitemap: https://kevin7vichy-source.github.io/kanscope/sitemap.xml
